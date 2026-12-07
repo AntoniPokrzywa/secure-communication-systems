@@ -82,26 +82,3 @@ curl-h3 -sI --http3-only https://poc.local/
 ```
 
 testssl.sh needs --ip because it doesn't read /etc/hosts.
-
-What you should see with legacy:
-
-- TLS 1.0, 1.1, 1.2 and 1.3 are all enabled, and openssl connects with -tls1, -tls1_1 and -tls1_2, also with AES128-SHA
-- testssl shows 3DES and old CBC ciphers as offered, SWEET32 as vulnerable, LUCKY13 as potentially vulnerable, and BEAST for TLS 1.0
-- nmap grades the 3DES suites C and warns about SWEET32
-- port 80 answers 200 OK without a redirect, there are no security headers and the Server header shows nginx/1.30.6
-- UDP 443 is closed and curl-h3 fails, so there is no HTTP/3
-
-What you should see with hardened:
-
-- only TLS 1.3 is enabled, openssl with -tls1, -tls1_1, -tls1_2 and AES128-SHA fails with "alert protocol version" (alert number 70)
-- nmap lists three TLS 1.3 suites (AES-256-GCM, ChaCha20-Poly1305, AES-128-GCM), all graded A
-- testssl shows no 3DES or CBC, and SWEET32, LUCKY13 and BEAST are not vulnerable
-- port 80 answers 301 to https://poc.local/
-- HTTPS and HTTP/3 both return 200 with Strict-Transport-Security, Content-Security-Policy, X-Frame-Options and X-Content-Type-Options, and the Server header is just nginx
-- UDP 443 shows open|filtered
-
-Some things look like errors but aren't. If you try RC4-SHA or DES-CBC3-SHA you get "no cipher match" because the client's own openssl (3.0 from Debian) doesn't have them, so this comes from the client and not the server. testssl reports "QUIC: Local problem" and for hardened "ALPN/HTTP2 not offered", which are limits of testssl itself (curl shows HTTP/2 and HTTP/3 work). "Chain of trust NOT ok" and missing OCSP are because we use our own Root CA. testssl lists X25519MLKEM768 under KEMs offered for both profiles, because it's on by default in OpenSSL 3.5.
-
-More notes and how to install everything by hand without the Makefile are in tls-poc/README.md.
-
-This is only meant for a closed lab. The SSH key has no password, sudo has no password, and the legacy profile is vulnerable on purpose.
