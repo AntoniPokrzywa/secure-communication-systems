@@ -1,0 +1,3 @@
+# disk images, SSH key, logs etc. - created locally by vms/vmctl.sh
+vms/*
+!vms/vmctl.sh

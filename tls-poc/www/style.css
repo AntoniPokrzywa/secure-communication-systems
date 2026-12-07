@@ -1,0 +1,193 @@
+/* TURBO-MAX AUTO SERVICE - 2003-style look (tables, gradients, Verdana).
+   CSS lives in a separate file because CSP "default-src 'self'" blocks inline styles. */
+
+body {
+  margin: 0;
+  padding: 10px 0;
+  background: #1c2a4a;
+  background-image: repeating-linear-gradient(45deg, #1c2a4a 0, #1c2a4a 6px, #22345c 6px, #22345c 12px);
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+  font-size: 12px;
+  color: #000;
+}
+
+#page { width: 900px; margin: 0 auto; }
+
+table.main {
+  width: 900px;
+  background: #fff;
+  border: 3px outset #c0c0c0;
+}
+
+/* --- logo --- */
+td.logo {
+  text-align: center;
+  padding: 14px 10px;
+  background: #b30000;
+  background-image: linear-gradient(#ff3b3b, #b30000 50%, #6e0000);
+  border-bottom: 3px solid #ffd700;
+}
+.logo-title {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 40px;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 3px 3px 0 #000;
+}
+.logo-title .turbo { color: #ffd700; }
+.logo-subtitle {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #ffe9a8;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* --- marquee ticker --- */
+td.ticker {
+  background: #ffd700;
+  border-bottom: 2px solid #000;
+  padding: 4px 0;
+  font-weight: bold;
+  color: #b30000;
+  font-size: 13px;
+}
+
+/* --- menu --- */
+td.menu {
+  width: 180px;
+  vertical-align: top;
+  background: #e4e9f5;
+  background-image: linear-gradient(90deg, #cfd8ee, #f4f6fc);
+  border-right: 2px solid #1c2a4a;
+  padding: 6px;
+}
+.menu-header {
+  margin: 8px 0 4px;
+  padding: 3px 6px;
+  background: #1c2a4a;
+  background-image: linear-gradient(#3b5290, #1c2a4a);
+  color: #fff;
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 1px;
+  border: 1px solid #000;
+}
+td.menu ul { list-style: none; margin: 0; padding: 0; }
+td.menu li { margin: 0 0 3px; }
+td.menu li a {
+  display: block;
+  padding: 4px 6px;
+  background: #fff;
+  background-image: linear-gradient(#ffffff, #d9dff0);
+  border: 2px outset #fff;
+  color: #1c2a4a;
+  font-weight: bold;
+  text-decoration: none;
+}
+td.menu li a:hover {
+  background: #ffd700;
+  border-style: inset;
+  color: #b30000;
+  text-decoration: underline;
+}
+.menu-text { padding: 4px 4px; line-height: 1.5; }
+.small { font-size: 10px; color: #444; }
+.center { text-align: center; margin-top: 14px; }
+
+.counter { text-align: center; margin: 4px 0; }
+.counter span {
+  display: inline-block;
+  width: 16px;
+  margin: 0 1px;
+  padding: 2px 0;
+  background: #000;
+  color: #0f0;
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  font-weight: bold;
+  border: 1px inset #888;
+}
+
+/* --- content --- */
+td.content { vertical-align: top; padding: 10px 16px 16px; background: #fff; }
+h1 {
+  margin: 4px 0 8px;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 22px;
+  color: #b30000;
+  border-bottom: 2px dotted #b30000;
+}
+h2 {
+  margin: 18px 0 6px;
+  padding: 3px 8px;
+  font-size: 14px;
+  color: #fff;
+  background: #b30000;
+  background-image: linear-gradient(#e03030, #8a0000);
+  border: 1px solid #000;
+}
+p { line-height: 1.5; margin: 6px 0; text-align: justify; }
+
+.news {
+  margin: 10px 0;
+  padding: 8px 10px;
+  background: #fff7bf;
+  border: 2px dashed #b30000;
+  font-size: 12px;
+}
+.blink { color: #f00; font-weight: bold; animation: blinking 1s steps(2, start) infinite; }
+@keyframes blinking { to { visibility: hidden; } }
+
+/* --- tables --- */
+table.services { width: 100%; background: #1c2a4a; }
+table.services th { background: #3b5290; color: #fff; text-align: left; padding: 4px 6px; }
+table.services td { background: #f4f6fc; vertical-align: top; }
+table.services td.name { background: #dfe6f7; font-weight: bold; width: 190px; color: #1c2a4a; }
+
+table.prices { width: 60%; border: 2px solid #1c2a4a; }
+table.prices th { background: #1c2a4a; color: #ffd700; text-align: left; }
+table.prices td { border-bottom: 1px dotted #888; }
+table.prices td + td, table.prices th + th { text-align: right; font-weight: bold; color: #b30000; }
+table.prices tr:nth-child(even) td { background: #eef1fa; }
+
+table.contact { border: 1px solid #888; background: #f4f6fc; }
+table.contact td.label { font-weight: bold; color: #1c2a4a; width: 130px; }
+
+ul.promo, ul.links { margin: 4px 0 4px 18px; padding: 0; line-height: 1.6; }
+ul.promo li { list-style: square; color: #b30000; }
+ul.promo li b { color: #000; }
+
+.entry {
+  margin: 6px 0;
+  padding: 6px 8px;
+  background: #f1f1f1;
+  border: 1px solid #999;
+  border-left: 4px solid #b30000;
+}
+.entry .date { color: #666; font-size: 10px; }
+
+.construction {
+  margin: 22px auto 0;
+  width: 70%;
+  padding: 8px;
+  text-align: center;
+  font-weight: bold;
+  color: #000;
+  background: repeating-linear-gradient(45deg, #ffd700 0, #ffd700 12px, #000 12px, #000 24px);
+}
+.construction { text-shadow: 0 0 4px #ffd700, 0 0 4px #ffd700, 0 0 4px #ffd700; }
+
+/* --- footer --- */
+td.footer {
+  padding: 8px;
+  text-align: center;
+  font-size: 10px;
+  color: #ccc;
+  background: #1c2a4a;
+  background-image: linear-gradient(#2d4278, #111c36);
+  border-top: 3px solid #ffd700;
+}
+
+a { color: #0033cc; }
+a:visited { color: #6600aa; }
